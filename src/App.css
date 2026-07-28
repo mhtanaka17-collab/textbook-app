@@ -1,0 +1,140 @@
+/* ログイン・会員登録画面 */
+.auth-page {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.auth-form label {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.auth-form input {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-h);
+}
+
+.auth-form button {
+  margin-top: 16px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.auth-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.error-message {
+  color: var(--error);
+  font-size: 14px;
+}
+
+.info-message {
+  color: var(--text-h);
+  font-size: 14px;
+}
+
+/* 学校一覧・台帳画面共通 */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.signed-in-as {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.logout-button,
+.back-link {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-h);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* 学校一覧画面(ボタン式) */
+.school-button-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.school-button {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font-size: 18px;
+  text-align: left;
+}
+
+/* 台帳画面(表) */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ledger-table th,
+.ledger-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ledger-table th {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.status-message {
+  text-align: center;
+  padding: 32px;
+}
