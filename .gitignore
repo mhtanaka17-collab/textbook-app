@@ -1,0 +1,20 @@
+# 環境変数・秘密情報
+.env
+.env.*
+
+# 依存パッケージ（将来的にnpm等を導入した場合に備えて）
+node_modules/
+
+# OS生成ファイル
+.DS_Store
+Thumbs.db
+
+# エディタ設定
+.vscode/
+.idea/
+
+# Claude Codeのローカル設定（個人環境用、共有しない）
+.claude/settings.local.json
+
+# ログファイル
+*.log
