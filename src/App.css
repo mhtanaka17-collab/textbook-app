@@ -134,6 +134,44 @@
   font-weight: 600;
 }
 
+/* 台帳画面(マトリクス形式：教科名×年度) */
+.ledger-table--matrix td,
+.ledger-table--matrix th {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.ledger-table--matrix td:nth-child(1),
+.ledger-table--matrix th:nth-child(1) {
+  text-align: left;
+}
+
+.ledger-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: normal;
+  min-width: 140px;
+}
+
+.ledger-cell-book {
+  font-size: 14px;
+}
+
+.ledger-cell-count {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.ledger-cell-empty {
+  color: var(--border);
+}
+
+/* 明光出版の教科書名・会社名・冊数を赤字で強調 */
+.ledger-cell-highlight {
+  color: var(--error);
+}
+
 .status-message {
   text-align: center;
   padding: 32px;
