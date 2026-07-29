@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router-dom";
-import adoptionRecords from "../data/adoptionRecords.json";
+import { useRecords } from "../contexts/RecordsContext";
 
 // 教科書採用のつながりがわかるように、教科名の表示順を固定する
 const SUBJECT_ORDER = ["数学Ⅰ", "数学Ⅱ", "数学Ⅲ", "数学A", "数学B"];
@@ -33,8 +33,9 @@ function buildSubjectRows(records) {
 export function SchoolLedger() {
   const { schoolName } = useParams();
   const decodedSchoolName = decodeURIComponent(schoolName);
+  const { records: allRecords } = useRecords();
 
-  const records = adoptionRecords.filter((record) => record.学校名 === decodedSchoolName);
+  const records = allRecords.filter((record) => record.学校名 === decodedSchoolName);
   const years = buildYearColumns(records);
   const subjectRows = buildSubjectRows(records);
 

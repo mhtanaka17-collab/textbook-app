@@ -83,6 +83,13 @@
   margin-top: 4px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.upload-button,
 .logout-button,
 .back-link {
   padding: 8px 16px;

@@ -15,6 +15,7 @@
 - Vite
 - react-router-dom（画面遷移・未ログイン時のリダイレクト）
 - Supabase（メール＋パスワード認証。`@supabase/supabase-js`）
+- xlsx（SheetJS。ブラウザでのExcelアップロード・解析用。既知の脆弱性情報があるが、自分がアップロードする信頼できるファイルのみを扱う前提で採用）
 
 ## ディレクトリ構成
 
@@ -30,16 +31,17 @@ textbook-app/
 │   ├── lib/
 │   │   └── supabaseClient.js    # Supabaseクライアントの初期化
 │   ├── contexts/
-│   │   └── AuthContext.jsx      # ログイン状態の共有、会員登録/ログイン/ログアウト処理
+│   │   ├── AuthContext.jsx      # ログイン状態の共有、会員登録/ログイン/ログアウト処理
+│   │   └── RecordsContext.jsx   # 台帳データの共有。アップロードされたExcel内容またはダミーデータをlocalStorageで管理
 │   ├── components/
 │   │   └── ProtectedRoute.jsx   # 未ログイン時にログイン画面へリダイレクト
 │   ├── pages/
 │   │   ├── Login.jsx            # ログイン画面
 │   │   ├── SignUp.jsx           # 会員登録画面
-│   │   ├── SchoolList.jsx       # 学校一覧画面（ボタン式）、ログアウトボタン
-│   │   └── SchoolLedger.jsx     # 学校ごとの教材採用台帳画面
+│   │   ├── SchoolList.jsx       # 学校一覧画面（ボタン式）、Excelアップロードボタン、ログアウトボタン
+│   │   └── SchoolLedger.jsx     # 学校ごとの教材採用台帳画面（教科名×年度のマトリクス表示）
 │   └── data/
-│       └── adoptionRecords.json # 教科書ダミーデータ(xlsx)をJSON化した静的データ
+│       └── adoptionRecords.json # 教科書ダミーデータ(xlsx)をJSON化した初期表示用データ
 └── 教科書ダミーデータ_出力.xlsx  # 元データ（ダミー）
 ```
 
@@ -47,8 +49,15 @@ textbook-app/
 
 - `/login`: メールアドレス＋パスワードでログイン
 - `/signup`: メールアドレス＋パスワードで会員登録
-- `/schools`: ログイン後の学校一覧画面（ボタン式）。未ログインの場合は`/login`へリダイレクト。ログアウトボタンあり
-- `/schools/:schoolName`: 学校ごとの教材採用台帳（年度・学年別の教科書採用状況）。未ログインの場合は`/login`へリダイレクト
+- `/schools`: ログイン後の学校一覧画面（ボタン式）。未ログインの場合は`/login`へリダイレクト。「Excelをアップロード」ボタン・ログアウトボタンあり
+- `/schools/:schoolName`: 学校ごとの教材採用台帳（教科名×年度のマトリクス表示）。未ログインの場合は`/login`へリダイレクト
+
+## 台帳データの扱い
+
+- 初期表示は `src/data/adoptionRecords.json`（ダミーデータ）を使う
+- 学校一覧画面の「Excelをアップロード」ボタンから、ユーザーが自分のExcelファイル（「データ」シート、列: 学校名/年度/採用学年/教科名/教科書名/会社名/冊数）をアップロードすると、その内容で台帳データが置き換わる
+- アップロードした内容はブラウザの`localStorage`に保存され、次回アクセス時も保持される（サーバー側のデータベースには保存しない）
+- データの読み書きは`src/contexts/RecordsContext.jsx`で一元管理する
 
 ## コーディング規約
 
