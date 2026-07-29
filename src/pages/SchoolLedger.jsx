@@ -92,32 +92,34 @@ export function SchoolLedger() {
               const gradeMark = GRADE_MARKS[subjectRow.採用学年] ?? "";
 
               return DIFFICULTY_LEVELS.map((difficulty, levelIndex) => (
-                <tr key={subjectRow.教科名 + "_" + difficulty}>
+                <tr
+                  key={subjectRow.教科名 + "_" + difficulty}
+                  className={levelIndex === 0 ? "ledger-row-group-start" : ""}
+                >
                   {levelIndex === 0 && (
-                    <td rowSpan={DIFFICULTY_LEVELS.length}>{subjectRow.教科名}</td>
+                    <td className="ledger-subject-cell" rowSpan={DIFFICULTY_LEVELS.length}>
+                      {subjectRow.教科名}
+                    </td>
                   )}
-                  <td>{difficulty}</td>
+                  <td className="ledger-difficulty-cell">{difficulty}</td>
                   {years.map((year) => {
                     const record = recordMap.get(`${subjectRow.教科名}_${year}`);
                     const matchesDifficulty = record && resolveDifficulty(record) === difficulty;
                     const isHighlighted = record?.会社名 === HIGHLIGHT_COMPANY;
+                    const highlightClass = isHighlighted ? " ledger-cell-highlight" : "";
 
                     return (
                       <td key={year}>
                         {matchesDifficulty ? (
                           <div className="ledger-cell">
-                            <span
-                              className={
-                                "ledger-cell-book" + (isHighlighted ? " ledger-cell-highlight" : "")
-                              }
-                            >
-                              {record.教科書名} / {record.会社名}
+                            <span className={"ledger-cell-book" + highlightClass}>
+                              {record.教科書名}
+                            </span>
+                            <span className={"ledger-cell-company" + highlightClass}>
+                              {record.会社名}
                             </span>
                             <span className="ledger-cell-count">
-                              <span className={isHighlighted ? "ledger-cell-highlight" : ""}>
-                                {record.冊数}冊
-                              </span>{" "}
-                              {gradeMark}
+                              <span className={highlightClass}>{record.冊数}冊</span> {gradeMark}
                             </span>
                           </div>
                         ) : (

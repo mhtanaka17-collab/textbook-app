@@ -146,28 +146,58 @@
 .ledger-table--matrix th {
   text-align: center;
   vertical-align: middle;
+  height: 72px;
 }
 
 .ledger-table--matrix td:nth-child(1),
 .ledger-table--matrix th:nth-child(1) {
   text-align: left;
+  width: 90px;
+}
+
+.ledger-table--matrix td:nth-child(2),
+.ledger-table--matrix th:nth-child(2) {
+  width: 56px;
+}
+
+/* 教科ごとに2段（難・易）をグループとして見分けやすくする区切り線 */
+.ledger-table--matrix .ledger-row-group-start td {
+  border-top: 2px solid var(--border);
+}
+
+.ledger-subject-cell {
+  font-weight: 600;
+}
+
+.ledger-difficulty-cell {
+  font-weight: 600;
+  font-size: 15px;
 }
 
 .ledger-cell {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 2px;
-  white-space: normal;
-  min-width: 140px;
+  min-width: 160px;
+  height: 100%;
 }
 
-.ledger-cell-book {
-  font-size: 14px;
+.ledger-cell-book,
+.ledger-cell-company {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.ledger-cell-company {
+  color: var(--text);
 }
 
 .ledger-cell-count {
   font-size: 12px;
   color: var(--text);
+  margin-top: 2px;
 }
 
 .ledger-cell-empty {
