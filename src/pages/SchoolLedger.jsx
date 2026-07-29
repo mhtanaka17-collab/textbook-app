@@ -7,8 +7,28 @@ const SUBJECT_ORDER = ["数学Ⅰ", "数学Ⅱ", "数学Ⅲ", "数学A", "数学
 // 学年の表記（1年→①、2年→②、3年→③）
 const GRADE_MARKS = { "1年": "①", "2年": "②", "3年": "③" };
 
+// 難易度の2段表示（各教科ごとに「難」を上、「易」を下に並べる）
+const DIFFICULTY_LEVELS = ["難", "易"];
+
+// Excelに「難易度」列が無いレコード用の、教科ごとのデフォルト難易度
+const DEFAULT_DIFFICULTY_BY_SUBJECT = {
+  "数学Ⅰ": "難",
+  "数学Ⅱ": "難",
+  "数学Ⅲ": "難",
+  "数学A": "易",
+  "数学B": "易",
+};
+
 // 教科書名・会社名・冊数を赤字で強調する会社名
 const HIGHLIGHT_COMPANY = "明光出版";
+
+// レコードごとの難易度を決定する（Excelの値を優先し、無ければ教科のデフォルト値を使う）
+function resolveDifficulty(record) {
+  if (record.難易度 === "難" || record.難易度 === "易") {
+    return record.難易度;
+  }
+  return DEFAULT_DIFFICULTY_BY_SUBJECT[record.教科名] ?? "難";
+}
 
 // レコードの一覧から、年度ごとの列見出しを昇順で作成する
 function buildYearColumns(records) {
@@ -61,6 +81,7 @@ export function SchoolLedger() {
           <thead>
             <tr>
               <th>教科名</th>
+              <th>難易度</th>
               {years.map((year) => (
                 <th key={year}>{year}</th>
               ))}
@@ -70,16 +91,20 @@ export function SchoolLedger() {
             {subjectRows.map((subjectRow) => {
               const gradeMark = GRADE_MARKS[subjectRow.採用学年] ?? "";
 
-              return (
-                <tr key={subjectRow.教科名}>
-                  <td>{subjectRow.教科名}</td>
+              return DIFFICULTY_LEVELS.map((difficulty, levelIndex) => (
+                <tr key={subjectRow.教科名 + "_" + difficulty}>
+                  {levelIndex === 0 && (
+                    <td rowSpan={DIFFICULTY_LEVELS.length}>{subjectRow.教科名}</td>
+                  )}
+                  <td>{difficulty}</td>
                   {years.map((year) => {
                     const record = recordMap.get(`${subjectRow.教科名}_${year}`);
+                    const matchesDifficulty = record && resolveDifficulty(record) === difficulty;
                     const isHighlighted = record?.会社名 === HIGHLIGHT_COMPANY;
 
                     return (
                       <td key={year}>
-                        {record ? (
+                        {matchesDifficulty ? (
                           <div className="ledger-cell">
                             <span
                               className={
@@ -102,7 +127,7 @@ export function SchoolLedger() {
                     );
                   })}
                 </tr>
-              );
+              ));
             })}
           </tbody>
         </table>

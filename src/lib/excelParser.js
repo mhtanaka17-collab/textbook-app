@@ -30,6 +30,9 @@ export function parseAdoptionRecords(arrayBuffer) {
     );
   }
 
+  // 「難易度」列は任意（無い場合は教科ごとのデフォルト値にフォールバックする）
+  const hasDifficultyColumn = "難易度" in rows[0];
+
   return rows.map((row) => ({
     学校名: String(row.学校名),
     年度: Number(row.年度),
@@ -38,5 +41,6 @@ export function parseAdoptionRecords(arrayBuffer) {
     教科書名: String(row.教科書名),
     会社名: String(row.会社名),
     冊数: Number(row.冊数),
+    ...(hasDifficultyColumn ? { 難易度: String(row.難易度) } : {}),
   }));
 }
